@@ -104,8 +104,16 @@ export class BreathPacer {
     return this.snapshot();
   }
 
-  tick() {
+  tick(rounds = 0) {
+    if (!Number.isSafeInteger(rounds) || rounds < 0) throw new RangeError('Invalid round count');
     const frame = this.snapshot();
+    // Test the same clock sample that would otherwise emit the next inhale.
+    // A slow frame must never play another cycle or leave a live timer behind.
+    if (rounds && frame.cycleIndex >= rounds) {
+      this.reset();
+      return { ...frame, phase: 'complete', cycleIndex: rounds - 1, phaseIndex: -1,
+        phaseElapsedMs: 0, phaseRemainingMs: 0, phaseProgress: 1, elapsedMs: rounds * frame.cycleMs };
+    }
     if (this.#running) {
       const key = `${frame.cycleIndex}:${frame.phaseIndex}`;
       if (key !== this.#lastPhaseKey) {

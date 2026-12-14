@@ -1,4 +1,21 @@
 /* All selectors remain inside the new component: disabled mode is layout-identical. */
+.zen-entry { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 24px; }
+.zen-entry a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 20px;
+  border-radius: 16px;
+  text-decoration: none;
+  box-sizing: border-box;
+  background: #a1ddc7;
+  color: #0e1a17;
+  font-weight: 600;
+}
+.zen-entry .zen-guide-link { background: transparent; color: #a1ddc7; border: 1px solid currentColor; }
+@media (max-width: 560px) { .zen-entry a { width: min(100%, 310px); } }
+.zen-entry a:focus-visible { outline: 3px solid #beeedd; outline-offset: 4px; }
 .zen-pacer {
   --zen-panel: #172b25;
   --zen-ink: #eef2f0;
@@ -17,22 +34,30 @@
 .zen-pacer h2 { margin: 0 0 8px; font-size: 22px; line-height: 1.3; }
 .zen-pacer .zen-help, .zen-pacer .zen-note { color: var(--zen-muted); font-size: 14px; }
 .zen-pacer .zen-help { margin: 0 auto 12px; max-width: 350px; }
-.zen-pacer .zen-ring { display: grid; place-items: center; margin: 14px auto 6px; width: 150px; height: 150px; }
-.zen-pacer .zen-ring-inner { width: 128px; height: 128px; border-radius: 50%; border: 3px solid var(--zen-accent); box-shadow: 0 0 32px #9ddcc350; background: #87ccb314; }
-.zen-pacer .zen-phase { font-size: 19px; font-weight: 600; margin: 0; min-height: 28px; }
-.zen-pacer .zen-countdown { margin: 4px 0 16px; font-variant-numeric: tabular-nums; font-size: 29px; font-weight: 600; }
-.zen-pacer .zen-countdown-desc { font-size: 12px; font-weight: 400; }
-.zen-pacer .zen-controls { display: grid; gap: 9px; justify-items: center; }
-.zen-pacer .zen-controls > label:first-child { font-size: 14px; font-weight: 600; }
+.zen-pacer .zen-ring { display: grid; place-items: center; margin: 12px auto 4px; width: min(164px, 100%); aspect-ratio: 1; }
+.zen-pacer .zen-ring-inner, .zen-pacer .zen-countdown { grid-area: 1 / 1; }
+.zen-pacer .zen-ring-inner { width: 98%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--zen-accent); box-shadow: 0 0 26px #9ddcc338; background: #87ccb314; }
+.zen-pacer .zen-phase { font-size: 20px; font-weight: 600; margin: 0; min-height: 28px; }
+.zen-pacer .zen-countdown { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; line-height: 1.15; position: relative; }
+.zen-pacer .zen-countdown-desc { display: block; font-size: 12px; font-weight: 400; }
+.zen-pacer #zen-seconds { display: block; font-size: 36px; }
+.zen-pacer #zen-round { margin: 3px 0 15px; color: var(--zen-accent); font-size: 14px; font-variant-numeric: tabular-nums; }
+.zen-pacer .zen-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; justify-items: center; }
+.zen-pacer .zen-controls > label:not(.zen-chime-toggle) { font-size: 14px; font-weight: 600; }
 .zen-pacer select, .zen-pacer button { font: inherit; font-size: 15px; min-height: 44px; border-radius: 8px; }
-.zen-pacer select { width: min(100%, 295px); background: #0e1a17; color: #eef2f0; border: 1px solid #a1ddc7; padding: 7px 12px; }
+.zen-pacer select { box-sizing: border-box; min-width: 0; width: min(100%, 295px); background: #0e1a17; color: #eef2f0; border: 1px solid #a1ddc7; padding: 7px 12px; }
 .zen-pacer button { border: 1px solid #a1ddc7; padding: 8px 20px; cursor: pointer; color: #0e1a17; background: #a1ddc7; }
 .zen-pacer button + button { background: #172b25; color: #eef2f0; }
-.zen-pacer .zen-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.zen-pacer .zen-actions { display: flex; gap: 12px; margin-top: 7px; flex-wrap: wrap; justify-content: center; }
 .zen-pacer .zen-chime-toggle { display: flex; gap: 9px; align-items: center; min-height: 44px; font-size: 14px; }
 .zen-pacer input[type="checkbox"] { width: 20px; height: 20px; accent-color: #a1ddc7; }
 .zen-pacer button:focus-visible, .zen-pacer select:focus-visible, .zen-pacer input:focus-visible { outline: 3px solid var(--zen-outline); outline-offset: 3px; }
 .zen-pacer .zen-note { margin: 14px 0 0; }
+@media (min-width: 550px) {
+  .zen-pacer .zen-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; }
+  .zen-pacer .zen-controls > label[for="zen-length"] { grid-column: 2; grid-row: 1; }
+  .zen-pacer .zen-actions, .zen-pacer .zen-chime-toggle { grid-column: 1 / -1; }
+}
 @media (prefers-reduced-motion: reduce) {
   .zen-pacer .zen-ring-inner { transform: none !important; box-shadow: none; }
 }
